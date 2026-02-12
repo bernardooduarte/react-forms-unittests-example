@@ -18,11 +18,16 @@ const LoginForm: React.FC<LoginFormProps> = ({
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
+    mode: "onChange",
   });
 
   return (
     <div className="w-[80%] sm:w-[50%] md:w-[35%] lg:w-[25%]">
-      <form onSubmit={handleSubmit(singInWithEmailAndPasswordHandler)}>
+      <form
+        onSubmit={handleSubmit((data) =>
+          singInWithEmailAndPasswordHandler(data)
+        )}
+      >
         <div className="mb-3 gap-2">
           <div className="relative">
             <label
