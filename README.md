@@ -36,3 +36,5 @@ $ yarn start
 Este projeto está licenciado sob a Licença MIT. Veja o arquivo [LICENSE](https://opensource.org/licenses/MIT) para obter mais detalhes.
 
 ---
+
+![CI](https://github.com/bernardooduarte/react-forms-unittests-example/actions/workflows/ci.yml/badge.svg)

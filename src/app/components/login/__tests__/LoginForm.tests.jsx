@@ -1,3 +1,5 @@
+import userEvent from '@testing-library/user-event';
+
 import '@testing-library/jest-dom';
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -46,13 +48,11 @@ describe("LoginForm", () => {
             const loginButton = screen.getByTestId('login-button');
             fireEvent.submit(loginButton);
 
-            //! Mensagem de erro
             const emaiLErrorMessage = 'E-mail em formato inválido!';
             const spanErrorElements = await screen.findAllByRole('alert');
             expect(spanErrorElements).toHaveLength(1);
             expect(spanErrorElements[0]).toHaveTextContent(emaiLErrorMessage);
 
-            //! Textos inseridos nos elementos de input
             expect(emailInput).toHaveValue('test');
             expect(passwordInput).toHaveValue('password');
 
@@ -71,14 +71,12 @@ describe("LoginForm", () => {
             const loginButton = screen.getByTestId('login-button');
             fireEvent.submit(loginButton);
 
-            //! Mensagem de erro
             const passwordErrorMessage =
                 'A senha precisa conter no mínimo 6 caracteres!';
             const spanErrorElements = await screen.findAllByRole('alert');
             expect(spanErrorElements).toHaveLength(1);
             expect(spanErrorElements[0]).toHaveTextContent(passwordErrorMessage);
 
-            //! Textos inseridos nos elementos de input
             expect(emailInput).toHaveValue('lucas@gmail.com');
             expect(passwordInput).toHaveValue('123');
 
@@ -86,5 +84,28 @@ describe("LoginForm", () => {
                 expect(singInWithEmailAndPasswordHandler).not.toHaveBeenCalledTimes(1)
             );
         });
+
+        it('should submit successfully when form is valid', async () => {
+            const user = userEvent.setup();
+
+            const emailInput = screen.getByLabelText('email');
+            const passwordInput = screen.getByLabelText('password');
+            const loginButton = screen.getByTestId('login-button');
+
+            await user.type(emailInput, 'bernardoduarte.mg@gmail.com');
+            await user.type(passwordInput, '123456');
+
+            await user.click(loginButton);
+
+            await waitFor(() => {
+                expect(singInWithEmailAndPasswordHandler).toHaveBeenCalledTimes(1);
+            });
+
+            expect(singInWithEmailAndPasswordHandler).toHaveBeenCalledWith({
+                email: 'bernardoduarte.mg@gmail.com',
+                password: '123456',
+            });
+        });
+
     });
 });
